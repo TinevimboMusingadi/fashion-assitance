@@ -1,0 +1,14 @@
+services:
+  interactive-agent:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - FIREBASE_SERVICE_ACCOUNT_KEY=${FIREBASE_SERVICE_ACCOUNT_KEY:-}
+    env_file:
+      - .env
+    volumes:
+      - ./screenshots:/app/screenshots
+      - ./playwright-profile:/app/playwright-profile
+    restart: unless-stopped
