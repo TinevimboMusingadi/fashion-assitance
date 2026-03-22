@@ -108,24 +108,23 @@ export function IndexStep({ onComplete, onBack }: IndexStepProps) {
           Back
         </button>
         <div className="flex-1" />
-        {!result ? (
+        {!result && (
           <button
             type="button"
             onClick={handleIndex}
             disabled={indexing}
-            className="rounded-xl bg-foreground px-8 py-2.5 text-sm font-medium text-background transition-all hover:bg-foreground/90 disabled:opacity-40"
+            className="rounded-xl bg-foreground px-5 py-2.5 text-sm font-medium text-background transition-all hover:bg-foreground/90 disabled:opacity-40"
           >
             {indexing ? "Indexing..." : "Start indexing"}
           </button>
-        ) : (
-          <button
-            type="button"
-            onClick={onComplete}
-            className="rounded-xl bg-foreground px-8 py-2.5 text-sm font-medium text-background transition-all hover:bg-foreground/90"
-          >
-            Go to dashboard
-          </button>
         )}
+        <button
+          type="button"
+          onClick={onComplete}
+          className="rounded-xl bg-foreground px-5 py-2.5 text-sm font-medium text-background transition-all hover:bg-foreground/90"
+        >
+          {result ? "Go to dashboard" : "Skip for now"}
+        </button>
       </div>
     </div>
   );

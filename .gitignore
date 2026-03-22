@@ -13,3 +13,33 @@ test.c
 test11.exe
 
 google_credential/
+
+*.pyc   # python cache files
+*.pyo   # python optimized files
+*.pyd   # python shared library files
+*.pyw   # python windows executable files
+*.pyz   # python compressed executable files
+*.pywz  # python windows compressed executable files
+*.pyzw  # python zipped windows executable files
+*.pyzwz # python zipped windows compressed executable files
+*.pyzwz # python zipped windows compressed executable files
+*.pyz   # python compressed executable files
+*.pywz  # python windows compressed executable files
+*.pyzw  # python zipped windows executable files
+*.pyzwz # python zipped windows compressed executable files
+*.pyzwz # python zipped windows compressed executable files
+*.pycache/  
+.venv/
+.venv312/
+.venv313/
+.pytest_cache
+
+.[*].pyc
+.[*].pyo
+.[*].pyd
+.[*].pyw
+.[*].pyz
+.[*].pywz
+.[*].pyzw
+.[*].pyzwz
+.[*].pycache
