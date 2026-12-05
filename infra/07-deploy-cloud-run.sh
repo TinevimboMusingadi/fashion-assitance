@@ -15,6 +15,7 @@ set -euo pipefail
 PROJECT_ID="${GCP_PROJECT_ID:?set GCP_PROJECT_ID to the Firebase/GCP project to use}"
 REGION="${GCP_REGION:-us-central1}"
 SERVICE="${SERVICE:-dripcheck}"
+HOSTING_SITE="${HOSTING_SITE:-dripcheck}"   # must match "site" in firebase.json
 REPO="${AR_REPO:-dripcheck}"
 RUN_SA_NAME="${RUN_SA_NAME:-dripcheck-run}"
 RUN_SA="${RUN_SA_NAME}@${PROJECT_ID}.iam.gserviceaccount.com"
@@ -75,5 +76,5 @@ fi
 echo ""
 echo "Done."
 echo "  Cloud Run: $(gcloud run services describe "$SERVICE" --region="$REGION" --project="$PROJECT_ID" --format='value(status.url)')"
-echo "  Hosting:   https://${PROJECT_ID}.web.app"
-echo "Add ${PROJECT_ID}.web.app to Firebase Auth > Settings > Authorized domains if sign-in fails."
+echo "  Hosting:   https://${HOSTING_SITE}.web.app"
+echo "Add ${HOSTING_SITE}.web.app to Firebase Auth > Settings > Authorized domains if sign-in fails."

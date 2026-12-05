@@ -198,4 +198,4 @@ bash infra/07-deploy-cloud-run.sh
 
 `GCP_REGION` and `SERVICE` can be overridden; the deploy script updates `firebase.json` to match.
 After the first deploy, add
-`<project>.web.app` to Firebase Auth → Settings → Authorized domains.
+`dripcheck.web.app` (Hosting site `dripcheck`) to Firebase Auth → Settings → Authorized domains.
