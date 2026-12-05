@@ -155,3 +155,38 @@ npm run dev
 
 The app runs at `http://localhost:3000`. For local development, use
 `GOOGLE_APPLICATION_CREDENTIALS` pointing to the service account key file.
+
+## Deploy: Cloud Run + Firebase Hosting
+
+The whole Next.js app (pages + `/api/*` backend) runs as one container on **Cloud Run**.
+**Firebase Hosting** is the public front door and rewrites every request to that service
+(`firebase.json`). Data stays where it was:
+
+| Concern | Service |
+|---------|---------|
+| Sign-up / login | Firebase Auth (email/password + Google) |
+| User data, wardrobe, chats | Firestore |
+| Images (wardrobe, profile photos, generated outfits) | Cloud Storage buckets `dripcheck-*`, private, served through `/api/image` |
+| Gemini key | Secret Manager (`gemini-api-key`), mounted as `GEMINI_API_KEY` |
+
+On Cloud Run the app uses the runtime service account (`dripcheck-run`) via Application
+Default Credentials, so no key file is shipped. Only the `__session` cookie reaches Cloud Run
+through Hosting, which is the cookie the app already uses.
+
+```bash
+# one-time infra (APIs, Firestore, buckets, Auth)
+bash infra/setup.sh
+
+# get the web app config values
+firebase apps:sdkconfig WEB --project=sinuous-wording-445121-f8
+
+export GEMINI_API_KEY=...
+export NEXT_PUBLIC_FIREBASE_API_KEY=...
+export NEXT_PUBLIC_FIREBASE_APP_ID=...
+export NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=...
+bash infra/07-deploy-cloud-run.sh
+```
+
+Override `GCP_PROJECT_ID`, `GCP_REGION`, `SERVICE` to deploy elsewhere (also update
+`.firebaserc` and the `run.region` in `firebase.json`). After the first deploy, add
+`<project>.web.app` to Firebase Auth → Settings → Authorized domains.
