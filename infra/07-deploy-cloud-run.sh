@@ -5,13 +5,14 @@
 # Needs: gcloud + firebase CLIs logged in as a project Owner/Editor.
 #
 # Required env:
+#   GCP_PROJECT_ID  (the new Firebase project)
 #   GEMINI_API_KEY
 #   NEXT_PUBLIC_FIREBASE_API_KEY, NEXT_PUBLIC_FIREBASE_APP_ID,
 #   NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID
 #   (get them with: firebase apps:sdkconfig WEB --project=$GCP_PROJECT_ID)
 set -euo pipefail
 
-PROJECT_ID="${GCP_PROJECT_ID:-sinuous-wording-445121-f8}"
+PROJECT_ID="${GCP_PROJECT_ID:?set GCP_PROJECT_ID to the Firebase/GCP project to use}"
 REGION="${GCP_REGION:-us-central1}"
 SERVICE="${SERVICE:-dripcheck}"
 REPO="${AR_REPO:-dripcheck}"
@@ -62,9 +63,13 @@ gcloud run deploy "$SERVICE" --image="$IMAGE" --region="$REGION" --project="$PRO
   --service-account="$RUN_SA" --allow-unauthenticated \
   --memory=1Gi --cpu=1 --timeout=300 --min-instances=0 --max-instances=5 \
   --set-secrets="GEMINI_API_KEY=gemini-api-key:latest" \
-  --set-env-vars="GCP_PROJECT_ID=$PROJECT_ID,GCS_BUCKET_WARDROBES=${GCS_BUCKET_WARDROBES:-dripcheck-wardrobes},GCS_BUCKET_GENERATED=${GCS_BUCKET_GENERATED:-dripcheck-generated},GCS_BUCKET_PROFILES=${GCS_BUCKET_PROFILES:-dripcheck-profiles}"
+  --set-env-vars="GCP_PROJECT_ID=$PROJECT_ID,GCS_BUCKET_WARDROBES=${GCS_BUCKET_WARDROBES:-${PROJECT_ID}-wardrobes},GCS_BUCKET_GENERATED=${GCS_BUCKET_GENERATED:-${PROJECT_ID}-generated},GCS_BUCKET_PROFILES=${GCS_BUCKET_PROFILES:-${PROJECT_ID}-profiles}"
 
 echo "==> Deploying Firebase Hosting (rewrites everything to Cloud Run)"
+# firebase.json targets region us-central1 / service dripcheck
+if [[ "$REGION" != "us-central1" || "$SERVICE" != "dripcheck" ]]; then
+  sed -i.bak "s/\"serviceId\": \"[^\"]*\"/\"serviceId\": \"$SERVICE\"/; s/\"region\": \"[^\"]*\"/\"region\": \"$REGION\"/" "$ROOT/firebase.json"
+fi
 (cd "$ROOT" && firebase deploy --only hosting --project="$PROJECT_ID")
 
 echo ""

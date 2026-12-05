@@ -7,7 +7,7 @@ Automated GCP infrastructure setup and deployment documentation for the Dripchec
 - [Google Cloud SDK](https://cloud.google.com/sdk/docs/install) (`gcloud` CLI)
 - [Firebase CLI](https://firebase.google.com/docs/cli) (`firebase` CLI)
 - [Node.js](https://nodejs.org/) 18+
-- A GCP project (default: `sinuous-wording-445121-f8`)
+- A GCP/Firebase project; set `GCP_PROJECT_ID` to it (scripts have no default, so they never touch another project by accident)
 - Authenticated: `gcloud auth login` and `firebase login`
 
 ## GCP Resources Created
@@ -15,9 +15,9 @@ Automated GCP infrastructure setup and deployment documentation for the Dripchec
 | Resource | Purpose |
 |----------|---------|
 | Firestore (Native mode) | User data, wardrobe catalog, chat sessions, generated image metadata |
-| `dripcheck-wardrobes` bucket | User wardrobe clothing images |
-| `dripcheck-generated` bucket | AI-generated outfit images |
-| `dripcheck-profiles` bucket | User body/profile photos |
+| `<project-id>-wardrobes` bucket | User wardrobe clothing images |
+| `<project-id>-generated` bucket | AI-generated outfit images |
+| `<project-id>-profiles` bucket | User body/profile photos |
 | Firebase Auth | Google OAuth + email/password authentication |
 | `dripcheck-backend` service account | Server-side access to Firestore + Storage |
 
@@ -61,7 +61,7 @@ bash infra/05-service-account.sh # Create service account + key
 ```
 
 After running setup, manually enable auth providers in the
-[Firebase Console](https://console.firebase.google.com/project/sinuous-wording-445121-f8/authentication/providers):
+[Firebase Console](https://console.firebase.google.com/project/<project-id>/authentication/providers):
 
 1. **Email/Password** -- Enable
 2. **Google** -- Enable (set support email to `tine2musi1@gmail.com`)
@@ -95,7 +95,7 @@ Required variables:
 Get the Firebase web app config:
 
 ```bash
-firebase apps:sdkconfig WEB --project=sinuous-wording-445121-f8
+firebase apps:sdkconfig WEB --project=<project-id>
 ```
 
 ## Deployment (Vercel)
@@ -134,7 +134,7 @@ npx vercel --prod
 
 After deploying, add your Vercel domain to Firebase Auth authorized domains:
 
-1. Go to [Firebase Console](https://console.firebase.google.com/project/sinuous-wording-445121-f8/authentication/settings)
+1. Go to [Firebase Console](https://console.firebase.google.com/project/<project-id>/authentication/settings)
 2. Under **Authorized domains**, add your Vercel domain (e.g., `dripcheck.vercel.app`)
 
 ## Teardown
@@ -166,19 +166,28 @@ The whole Next.js app (pages + `/api/*` backend) runs as one container on **Clou
 |---------|---------|
 | Sign-up / login | Firebase Auth (email/password + Google) |
 | User data, wardrobe, chats | Firestore |
-| Images (wardrobe, profile photos, generated outfits) | Cloud Storage buckets `dripcheck-*`, private, served through `/api/image` |
+| Images (wardrobe, profile photos, generated outfits) | Cloud Storage buckets `<project-id>-*`, private, served through `/api/image` |
 | Gemini key | Secret Manager (`gemini-api-key`), mounted as `GEMINI_API_KEY` |
 
 On Cloud Run the app uses the runtime service account (`dripcheck-run`) via Application
 Default Credentials, so no key file is shipped. Only the `__session` cookie reaches Cloud Run
 through Hosting, which is the cookie the app already uses.
 
+### New Firebase project
+
+1. Create it at https://console.firebase.google.com (Add project). The old project is not touched.
+2. Upgrade it to the Blaze plan (Cloud Run and Cloud Build need billing).
+3. Authentication → Sign-in method: enable Email/Password (and Google if wanted).
+4. Run the steps below with `GCP_PROJECT_ID` set to the new project ID.
+
 ```bash
+export GCP_PROJECT_ID=<new-project-id>
+
 # one-time infra (APIs, Firestore, buckets, Auth)
 bash infra/setup.sh
 
 # get the web app config values
-firebase apps:sdkconfig WEB --project=sinuous-wording-445121-f8
+firebase apps:sdkconfig WEB --project=<project-id>
 
 export GEMINI_API_KEY=...
 export NEXT_PUBLIC_FIREBASE_API_KEY=...
@@ -187,6 +196,6 @@ export NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=...
 bash infra/07-deploy-cloud-run.sh
 ```
 
-Override `GCP_PROJECT_ID`, `GCP_REGION`, `SERVICE` to deploy elsewhere (also update
-`.firebaserc` and the `run.region` in `firebase.json`). After the first deploy, add
+`GCP_REGION` and `SERVICE` can be overridden; the deploy script updates `firebase.json` to match.
+After the first deploy, add
 `<project>.web.app` to Firebase Auth → Settings → Authorized domains.

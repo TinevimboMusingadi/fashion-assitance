@@ -1,14 +1,13 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-PROJECT_ID="${GCP_PROJECT_ID:-sinuous-wording-445121-f8}"
+PROJECT_ID="${GCP_PROJECT_ID:?set GCP_PROJECT_ID to the Firebase/GCP project to use}"
 REGION="${GCP_REGION:-us-central1}"
 
-BUCKETS=(
-  "dripcheck-wardrobes"
-  "dripcheck-generated"
-  "dripcheck-profiles"
-)
+BUCKET_WARDROBES="${GCS_BUCKET_WARDROBES:-${PROJECT_ID}-wardrobes}"
+BUCKET_GENERATED="${GCS_BUCKET_GENERATED:-${PROJECT_ID}-generated}"
+BUCKET_PROFILES="${GCS_BUCKET_PROFILES:-${PROJECT_ID}-profiles}"
+BUCKETS=("$BUCKET_WARDROBES" "$BUCKET_GENERATED" "$BUCKET_PROFILES")
 
 for BUCKET in "${BUCKETS[@]}"; do
   FULL_NAME="gs://${BUCKET}"
@@ -51,6 +50,6 @@ done
 
 echo ""
 echo "==> Storage buckets ready."
-echo "  dripcheck-wardrobes  -- user wardrobe images (users/{uid}/wardrobe/)"
-echo "  dripcheck-generated  -- generated outfit images (users/{uid}/generated/)"
-echo "  dripcheck-profiles   -- user body/profile photos (users/{uid}/photos/)"
+echo "  $BUCKET_WARDROBES  -- user wardrobe images (users/{uid}/wardrobe/)"
+echo "  $BUCKET_GENERATED  -- generated outfit images (users/{uid}/generated/)"
+echo "  $BUCKET_PROFILES   -- user body/profile photos (users/{uid}/photos/)"

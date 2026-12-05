@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-PROJECT_ID="${GCP_PROJECT_ID:-sinuous-wording-445121-f8}"
+PROJECT_ID="${GCP_PROJECT_ID:?set GCP_PROJECT_ID to the Firebase/GCP project to use}"
 
 echo "========================================"
 echo "  Vercel Environment Variables"
@@ -20,7 +20,7 @@ echo "NEXT_PUBLIC_FIREBASE_API_KEY=<from above>"
 echo "NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=${PROJECT_ID}.firebaseapp.com"
 echo "NEXT_PUBLIC_FIREBASE_PROJECT_ID=${PROJECT_ID}"
 echo "NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET=${PROJECT_ID}.firebasestorage.app"
-echo "NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=558196648164"
+echo "NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=<from above>"
 echo "NEXT_PUBLIC_FIREBASE_APP_ID=<from above>"
 echo ""
 
@@ -32,9 +32,9 @@ echo "GCP_PROJECT_ID=${PROJECT_ID}"
 echo ""
 
 echo "# Cloud Storage Buckets"
-echo "GCS_BUCKET_WARDROBES=dripcheck-wardrobes"
-echo "GCS_BUCKET_GENERATED=dripcheck-generated"
-echo "GCS_BUCKET_PROFILES=dripcheck-profiles"
+echo "GCS_BUCKET_WARDROBES=${PROJECT_ID}-wardrobes"
+echo "GCS_BUCKET_GENERATED=${PROJECT_ID}-generated"
+echo "GCS_BUCKET_PROFILES=${PROJECT_ID}-profiles"
 echo ""
 echo "========================================"
 echo "NOTE: For the service account on Vercel, you have two options:"
