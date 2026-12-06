@@ -14,7 +14,7 @@ import {
 } from "firebase/auth";
 import { auth } from "./client";
 
-const DEMO = process.env.NEXT_PUBLIC_DEMO_MODE === "1";
+const DEMO = process.env.NEXT_PUBLIC_DEMO_MODE === "1" && process.env.NODE_ENV !== "production";
 
 interface AuthContextValue {
   user: User | null;

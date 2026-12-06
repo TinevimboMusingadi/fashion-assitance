@@ -20,7 +20,7 @@ export function middleware(request: NextRequest) {
     if (pathname.startsWith(prefix)) return NextResponse.next();
   }
 
-  if (process.env.NEXT_PUBLIC_DEMO_MODE === "1") return NextResponse.next();
+  if (process.env.NEXT_PUBLIC_DEMO_MODE === "1" && process.env.NODE_ENV !== "production") return NextResponse.next();
   const session = request.cookies.get("__session")?.value;
   if (!session) {
     const loginUrl = new URL("/login", request.url);
