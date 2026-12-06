@@ -1,0 +1,20 @@
+{
+  "hosting": {
+    "site": "dripcheck",
+    "public": "public",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "rewrites": [
+      {
+        "source": "**",
+        "run": {
+          "serviceId": "dripcheck",
+          "region": "us-central1"
+        }
+      }
+    ]
+  }
+}

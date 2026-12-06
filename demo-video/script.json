@@ -1,0 +1,12 @@
+[
+ {"id":"s1a","text":"You own a closet full of clothes, and you still stand there thinking: I have nothing to wear."},
+ {"id":"s1b","text":"That's not a clothes problem. It's a decision problem. So we built Dripcheck."},
+ {"id":"s2","text":"Start with what you already own. Every piece in this wardrobe was tagged by Gemini from a photo alone: the category, the colours, the style, and the occasion. No typing, no spreadsheets."},
+ {"id":"s3","text":"Then comes the feed. Scroll your closet the way you'd scroll Pinterest, filter by category, and see what catches your eye."},
+ {"id":"s4a","text":"Tap a piece, and tag the vibe. Street. Weekend. Then ask to be styled in it."},
+ {"id":"s4b","text":"Dripcheck takes your photo and the piece, and Gemini builds the look on you. About ten seconds, and you see it before you ever get dressed."},
+ {"id":"s5a","text":"Now, the part for tailors and designers. This is Drip Studio. Describe a garment in plain words. Say, an oversized linen shirt in sage green, with a mandarin collar."},
+ {"id":"s5b","text":"And you get a studio-quality design to react to. Switch modes, and the same brief becomes a technical sketch, with front and back views, ready for the sewing table."},
+ {"id":"s6","text":"Under the hood: Next.js, Gemini for vision and images, Firebase for sign-in and data, Cloud Storage for photos, all packaged to run on Cloud Run."},
+ {"id":"s7","text":"Dripcheck. Know what you're wearing, and design what's next."}
+]

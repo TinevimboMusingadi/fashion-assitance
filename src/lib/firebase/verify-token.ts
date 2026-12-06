@@ -3,6 +3,7 @@
  */
 
 import { adminAuth } from "./admin";
+import { DEMO } from "@/lib/demo";
 
 export interface AuthResult {
   uid: string;
@@ -12,6 +13,7 @@ export interface AuthResult {
 export async function verifyAuthToken(
   request: Request,
 ): Promise<AuthResult | null> {
+  if (DEMO) return { uid: "demo", email: "demo@dripcheck.app" };
   const header = request.headers.get("Authorization");
   if (!header?.startsWith("Bearer ")) return null;
 

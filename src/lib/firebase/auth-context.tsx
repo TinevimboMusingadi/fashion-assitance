@@ -14,6 +14,8 @@ import {
 } from "firebase/auth";
 import { auth } from "./client";
 
+const DEMO = process.env.NEXT_PUBLIC_DEMO_MODE === "1" && process.env.NODE_ENV !== "production";
+
 interface AuthContextValue {
   user: User | null;
   loading: boolean;
@@ -29,11 +31,14 @@ const AuthContext = createContext<AuthContextValue>({
 });
 
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const [user, setUser] = useState<User | null>(null);
-  const [token, setToken] = useState<string | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [user, setUser] = useState<User | null>(
+    DEMO ? ({ displayName: "Demo stylist", email: "demo@dripcheck.app", uid: "demo" } as User) : null,
+  );
+  const [token, setToken] = useState<string | null>(DEMO ? "demo" : null);
+  const [loading, setLoading] = useState(!DEMO);
 
   useEffect(() => {
+    if (DEMO) return;
     const unsubscribe = onAuthStateChanged(auth, async (firebaseUser) => {
       setUser(firebaseUser);
       if (firebaseUser) {

@@ -1,5 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { downloadFile } from "@/lib/storage/gcs-client";
+import { DEMO } from "@/lib/demo";
+import { readFile } from "fs/promises";
+import { join, normalize } from "path";
 
 const MIME_TYPES: Record<string, string> = {
   ".jpg": "image/jpeg",
@@ -27,7 +30,13 @@ export async function GET(request: NextRequest) {
   const mime = MIME_TYPES[ext] ?? "application/octet-stream";
 
   try {
-    const buffer = await downloadFile(bucketType, storagePath);
+    let buffer: Buffer;
+    if (DEMO) {
+      const safe = normalize(storagePath).replace(/^(\.\.[/\\])+/, "");
+      buffer = await readFile(join(process.cwd(), "data", safe));
+    } else {
+      buffer = await downloadFile(bucketType, storagePath);
+    }
     return new NextResponse(new Uint8Array(buffer), {
       headers: {
         "Content-Type": mime,

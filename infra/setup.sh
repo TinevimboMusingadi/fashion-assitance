@@ -3,7 +3,7 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 
-export GCP_PROJECT_ID="${GCP_PROJECT_ID:-sinuous-wording-445121-f8}"
+export GCP_PROJECT_ID="${GCP_PROJECT_ID:?set GCP_PROJECT_ID to the Firebase/GCP project to use}"
 export GCP_REGION="${GCP_REGION:-us-central1}"
 
 echo "========================================"

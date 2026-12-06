@@ -125,6 +125,18 @@ export default function DashboardPage() {
           </div>
           <div className="flex items-center gap-2 sm:gap-4">
             <a
+              href="/feed"
+              className="rounded-lg border border-border bg-card px-2 py-1 text-[10px] font-medium text-silver transition-colors hover:border-silver/40 hover:text-foreground sm:px-3 sm:py-1.5 sm:text-xs"
+            >
+              Feed
+            </a>
+            <a
+              href="/studio"
+              className="rounded-lg border border-border bg-card px-2 py-1 text-[10px] font-medium text-silver transition-colors hover:border-silver/40 hover:text-foreground sm:px-3 sm:py-1.5 sm:text-xs"
+            >
+              Drip Studio
+            </a>
+            <a
               href="/wardrobe"
               className="rounded-lg border border-border bg-card px-2 py-1 text-[10px] font-medium text-silver transition-colors hover:border-silver/40 hover:text-foreground sm:px-3 sm:py-1.5 sm:text-xs"
             >

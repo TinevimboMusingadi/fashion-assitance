@@ -1,8 +1,11 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-PROJECT_ID="${GCP_PROJECT_ID:-sinuous-wording-445121-f8}"
+PROJECT_ID="${GCP_PROJECT_ID:?set GCP_PROJECT_ID to the Firebase/GCP project to use}"
 SA_NAME="dripcheck-backend"
+BUCKET_WARDROBES="${GCS_BUCKET_WARDROBES:-${PROJECT_ID}-wardrobes}"
+BUCKET_GENERATED="${GCS_BUCKET_GENERATED:-${PROJECT_ID}-generated}"
+BUCKET_PROFILES="${GCS_BUCKET_PROFILES:-${PROJECT_ID}-profiles}"
 SA_EMAIL="${SA_NAME}@${PROJECT_ID}.iam.gserviceaccount.com"
 
 echo "========================================"
@@ -19,7 +22,7 @@ if [[ ! $REPLY =~ ^[Yy]$ ]]; then
 fi
 
 echo "==> Deleting storage buckets..."
-for BUCKET in dripcheck-wardrobes dripcheck-generated dripcheck-profiles; do
+for BUCKET in "$BUCKET_WARDROBES" "$BUCKET_GENERATED" "$BUCKET_PROFILES"; do
   echo "    Deleting gs://$BUCKET ..."
   gsutil -m rm -r "gs://$BUCKET" 2>/dev/null || echo "    Bucket not found or already deleted."
 done
