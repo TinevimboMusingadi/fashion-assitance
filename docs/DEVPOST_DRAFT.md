@@ -26,6 +26,8 @@ Choosing what to wear takes time, and for small clothing businesses and stylists
 - **Chat stylist:** you ask "what should I wear to a meeting tomorrow?" and an agent searches your wardrobe, checks the forecast, and proposes outfits.
 - **Weekly memory:** it tracks what you wore and avoids repeating pieces. The log resets every Sunday.
 - **Outfit images:** it generates an image of you wearing the suggested outfit from your profile photo.
+- **Feed:** scroll your wardrobe like Pinterest, filter by category, tag a piece with a vibe (#street, #weekend), and Gemini generates you wearing it.
+- **Drip Studio:** for tailors and designers. Describe a garment or outfit in plain words and get a studio-style design, or a technical flat sketch with front and back views and labelled seams.
 - **Accounts:** sign-up and login, with every user's wardrobe and photos kept separate.
 
 ## How we built it
